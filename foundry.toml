@@ -1,0 +1,16 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+# Fork tests (real Arbitrum USDC) need network access; run them explicitly:
+#   FOUNDRY_PROFILE=fork forge test
+no_match_contract = "Fork"
+
+[profile.fork]
+src = "src"
+out = "out"
+libs = ["lib"]
+match_contract = "Fork"
+no_match_contract = "$^" # regex that matches nothing (re-enables fork tests)
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
